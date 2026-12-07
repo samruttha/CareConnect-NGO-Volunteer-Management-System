@@ -1,0 +1,264 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <main class="page-wrapper">
+
+        <header class="site-header">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <div>
+                    <h1>CareConnect</h1>
+                    <p>Administrator Control Center</p>
+                </div>
+            </div>
+
+            <div class="header-tag" style="background: var(--accent-green-light); color: var(--accent-green-text); border-color: var(--accent-green-border);">
+                <span>●</span> Authorized Personnel Only
+            </div>
+        </header>
+
+        <div class="content-area" style="grid-template-columns: 1fr; max-width: 480px; margin: 40px auto 20px;">
+
+            <section class="form-area" style="padding: 40px 36px;">
+
+                <div class="form-heading">
+                    <span class="form-icon">🔐</span>
+                    <div>
+                        <p class="eyebrow">ADMINISTRATOR</p>
+                        <h2>Sign In</h2>
+                        <p>Authenticate with administrator credentials to manage volunteers and activities.</p>
+                    </div>
+                </div>
+
+                <div id="adminMessage" class="error-message" role="status" aria-live="polite" style="display: none; margin-bottom: 16px; padding: 10px 14px; border-radius: 6px; font-size: 12px;"></div>
+
+                <form id="adminLoginForm" autocomplete="on">
+
+                    <div class="input-group">
+                        <label for="adminUsername">Username or Email</label>
+                        <div class="input-wrapper">
+                            <span>👤</span>
+                            <input
+                                type="text"
+                                id="adminUsername"
+                                name="username"
+                                placeholder="Enter admin username or email"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="adminPassword">Password</label>
+                        <div class="input-wrapper">
+                            <span>🔒</span>
+                            <input
+                                type="password"
+                                id="adminPassword"
+                                name="password"
+                                placeholder="Enter admin password"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" id="adminSubmitBtn" class="primary-button">
+                        Access Admin Panel
+                        <span>&rarr;</span>
+                    </button>
+
+                </form>
+
+                <div class="divider">
+                    <span>Looking for volunteer access?</span>
+                </div>
+
+                <div>
+                    <a href="index.html" class="secondary-button">
+                        &larr; Return to Volunteer Portal
+                    </a>
+                </div>
+
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 CareConnect NGO. All rights reserved.</p>
+            <span>Authorized Administrator Control</span>
+        </footer>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        const APP_CONTEXT = (function () {
+            const pathname = window.location.pathname;
+
+            if (pathname.startsWith("/ngo-volunteer/")) {
+                return "/ngo-volunteer";
+            }
+
+            const segments = pathname.split("/").filter(Boolean);
+
+            if (
+                segments.length > 0 &&
+                segments[0] !== "index.html" &&
+                segments[0] !== "admin-login.html" &&
+                segments[0] !== "phase4" &&
+                segments[0] !== "admin" &&
+                segments[0] !== "api"
+            ) {
+                return "/" + segments[0];
+            }
+
+            return "";
+        })();
+
+        const ADMIN_LOGIN_URL = `${APP_CONTEXT}/admin/login`;
+
+        const msgEl = document.getElementById("adminMessage");
+        const form = document.getElementById("adminLoginForm");
+        const usernameEl = document.getElementById("adminUsername");
+        const passwordEl = document.getElementById("adminPassword");
+        const submitBtn = document.getElementById("adminSubmitBtn");
+
+        function showMsg(message, isError = true) {
+            msgEl.textContent = message;
+            msgEl.style.display = "block";
+
+            if (isError) {
+                msgEl.style.background = "var(--status-danger-bg)";
+                msgEl.style.color = "var(--status-danger)";
+                msgEl.style.border = "1px solid var(--status-danger-border)";
+            } else {
+                msgEl.style.background = "var(--status-success-bg)";
+                msgEl.style.color = "var(--status-success)";
+                msgEl.style.border = "1px solid var(--status-success-border)";
+            }
+        }
+
+        function clearLoginForm() {
+            form.reset();
+            msgEl.textContent = "";
+            msgEl.style.display = "none";
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Access Admin Panel <span>&rarr;</span>';
+        }
+
+        /*
+         * Clear old credentials whenever the login page is restored
+         * from browser history or the back-forward cache.
+         */
+        window.addEventListener("pageshow", function () {
+            clearLoginForm();
+
+            const params = new URLSearchParams(window.location.search);
+
+            if (params.has("unauthorized")) {
+                showMsg(
+                    "Administrator privileges required. Please authenticate below.",
+                    true
+                );
+            } else if (params.has("loggedOut")) {
+                showMsg(
+                    "You have signed out of the admin panel successfully.",
+                    false
+                );
+            }
+        });
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            msgEl.style.display = "none";
+
+            const username = usernameEl.value.trim();
+            const password = passwordEl.value;
+
+            if (!username || !password) {
+                showMsg("Please enter both admin username/email and password.", true);
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Authenticating...";
+
+            try {
+                const response = await fetch(ADMIN_LOGIN_URL, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    cache: "no-store",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const contentType = response.headers.get("content-type") || "";
+
+                if (!contentType.includes("application/json")) {
+                    throw new Error("The server did not return a JSON response.");
+                }
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showMsg("Authentication successful. Redirecting...", false);
+
+                    const target = data.redirectUrl || `${APP_CONTEXT}/admin/dashboard`;
+
+                    /*
+                     * Replace the login history entry so Back does not
+                     * return to this login page after successful sign-in.
+                     */
+                    window.location.replace(target);
+                    return;
+                }
+
+                showMsg(
+                    data.message || "Invalid administrator credentials.",
+                    true
+                );
+
+                passwordEl.value = "";
+                passwordEl.focus();
+
+            } catch (error) {
+                console.error("Admin login error:", error);
+
+                showMsg(
+                    "Unable to complete admin login. Check that the server is running and the admin login endpoint is available.",
+                    true
+                );
+
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Access Admin Panel <span>&rarr;</span>';
+            }
+        });
+    </script>
+
+</body>
+</html>

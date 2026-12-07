@@ -1,0 +1,431 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>NGO Volunteer Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <main class="page-wrapper">
+
+        <header class="site-header">
+
+            <div class="logo">
+                <span class="logo-icon">🤝</span>
+
+                <div>
+                    <h1>CareConnect</h1>
+                    <p>NGO Volunteer Management</p>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="header-tag">
+                    <span>●</span> Volunteer Portal
+                </div>
+
+                <a href="admin-login.html"
+                   class="header-tag"
+                   style="text-decoration: none; color: #1e5235; background: #eaf4ed; border-color: #badfc4; font-weight: 600;">
+                    🛡️ Admin Portal &rarr;
+                </a>
+            </div>
+
+        </header>
+
+        <div class="content-area">
+
+            <aside class="info-panel">
+
+                <div class="info-badge">
+                    MAKE A DIFFERENCE
+                </div>
+
+                <h2>
+                    Small actions.
+                    <span>Big impact.</span>
+                </h2>
+
+                <p>
+                    Join our volunteer community and contribute
+                    your time and skills to meaningful causes.
+                </p>
+
+                <div class="impact-list">
+
+                    <div class="impact-item">
+                        <div class="impact-icon">❤️</div>
+
+                        <div>
+                            <strong>Serve the community</strong>
+                            <small>Support people who need help.</small>
+                        </div>
+                    </div>
+
+                    <div class="impact-item">
+                        <div class="impact-icon">🌱</div>
+
+                        <div>
+                            <strong>Create positive change</strong>
+                            <small>Take part in meaningful activities.</small>
+                        </div>
+                    </div>
+
+                    <div class="impact-item">
+                        <div class="impact-icon">👥</div>
+
+                        <div>
+                            <strong>Be part of a team</strong>
+                            <small>Work together with other volunteers.</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </aside>
+
+            <section class="form-area">
+
+                <!-- ===================================== -->
+                <!-- REGISTRATION SECTION                  -->
+                <!-- ===================================== -->
+
+                <section id="registerSection" class="form-card">
+
+                    <div class="form-heading">
+                        <span class="form-icon">✨</span>
+
+                        <div>
+                            <p class="eyebrow">GET STARTED</p>
+                            <h2>Create your account</h2>
+                            <p>Register as a volunteer to get started.</p>
+                        </div>
+                    </div>
+
+                    <form id="registerForm" autocomplete="on">
+
+                        <div class="input-group">
+                            <label for="regFullName">Full Name</label>
+
+                            <div class="input-wrapper">
+                                <span>👤</span>
+
+                                <input
+                                    type="text"
+                                    id="regFullName"
+                                    name="name"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+                            </div>
+
+                            <p id="regFullNameError" class="error"></p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regUsername">Username</label>
+
+                            <div class="input-wrapper">
+                                <span>@</span>
+
+                                <input
+                                    type="text"
+                                    id="regUsername"
+                                    name="username"
+                                    placeholder="Choose a username"
+                                    autocomplete="username"
+                                    autocapitalize="none"
+                                    spellcheck="false"
+                                    required>
+                            </div>
+
+                            <p id="regUsernameError" class="error"></p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regEmail">Email Address</label>
+
+                            <div class="input-wrapper">
+                                <span>✉️</span>
+
+                                <input
+                                    type="email"
+                                    id="regEmail"
+                                    name="email"
+                                    placeholder="Enter your email"
+                                    autocomplete="email"
+                                    required>
+                            </div>
+
+                            <p id="regEmailError" class="error"></p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regPassword">Create Password</label>
+
+                            <div class="input-wrapper">
+                                <span>🔒</span>
+
+                                <input
+                                    type="password"
+                                    id="regPassword"
+                                    name="newPassword"
+                                    placeholder="Create a password"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required>
+                            </div>
+
+                            <p id="regPasswordError" class="error"></p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regConfirmPassword">Confirm Password</label>
+
+                            <div class="input-wrapper">
+                                <span>🔐</span>
+
+                                <input
+                                    type="password"
+                                    id="regConfirmPassword"
+                                    name="confirmPassword"
+                                    placeholder="Confirm your password"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required>
+                            </div>
+
+                            <p id="regConfirmPasswordError" class="error"></p>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Create Volunteer Account
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="divider">
+                        <span>Already a volunteer?</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="showLogin"
+                        class="secondary-button">
+                        Sign in to your account
+                    </button>
+
+                </section>
+
+                <!-- ===================================== -->
+                <!-- LOGIN SECTION                         -->
+                <!-- ===================================== -->
+
+                <section id="loginSection" class="form-card" hidden>
+
+                    <div class="form-heading">
+                        <span class="form-icon">👋</span>
+
+                        <div>
+                            <p class="eyebrow">WELCOME BACK</p>
+                            <h2>Sign in</h2>
+                            <p>Continue your volunteering journey.</p>
+                        </div>
+                    </div>
+
+                    <form id="loginForm" autocomplete="on">
+
+                        <div class="input-group">
+                            <label for="loginUsername">Username or Email</label>
+
+                            <div class="input-wrapper">
+                                <span>👤</span>
+
+                                <input
+                                    type="text"
+                                    id="loginUsername"
+                                    name="username"
+                                    placeholder="Enter username or email"
+                                    autocomplete="username"
+                                    autocapitalize="none"
+                                    spellcheck="false"
+                                    required>
+                            </div>
+
+                            <p id="loginUsernameError" class="error"></p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loginPassword">Password</label>
+
+                            <div class="input-wrapper">
+                                <span>🔒</span>
+
+                                <input
+                                    type="password"
+                                    id="loginPassword"
+                                    name="password"
+                                    placeholder="Enter your existing password"
+                                    autocomplete="current-password"
+                                    required>
+                            </div>
+
+                            <p id="loginPasswordError" class="error"></p>
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Sign In
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="divider">
+                        <span>New volunteer?</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="showRegister"
+                        class="secondary-button">
+                        Create a new account
+                    </button>
+
+                </section>
+
+                <!-- STATUS MESSAGE -->
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+                <!-- ===================================== -->
+                <!-- REGISTRATION JSON DATA                -->
+                <!-- ===================================== -->
+
+                <section id="jsonSection" class="json-card" hidden>
+
+                    <div class="json-header">
+                        <div>
+                            <span class="eyebrow">DATA FORMAT</span>
+                            <h3>Registered User</h3>
+                        </div>
+
+                        <span class="json-badge">JSON</span>
+                    </div>
+
+                    <pre id="jsonData"></pre>
+
+                </section>
+
+                <!-- ===================================== -->
+                <!-- BASIC DASHBOARD SECTION               -->
+                <!-- ===================================== -->
+
+                <section id="dashboardSection" class="dashboard-card" hidden>
+
+                    <div class="dashboard-header">
+                        <div>
+                            <p class="eyebrow">VOLUNTEER DASHBOARD</p>
+
+                            <h2 id="welcomeMessage">Welcome!</h2>
+
+                            <p>
+                                Thank you for being part of our community.
+                            </p>
+                        </div>
+
+                        <div class="profile-circle">👤</div>
+                    </div>
+
+                    <div class="dashboard-banner">
+                        <div class="banner-icon">🌟</div>
+
+                        <div>
+                            <strong>Your time can make a difference.</strong>
+
+                            <p>
+                                Explore activities and find a cause
+                                that matters to you.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 class="activities-title">Volunteer Activities</h3>
+
+                    <div class="activities-grid">
+
+                        <div class="activity-card">
+                            <div class="activity-icon">🍲</div>
+                            <h4>Food Distribution</h4>
+                            <p>Help provide meals to communities in need.</p>
+                            <span>Community Support</span>
+                        </div>
+
+                        <div class="activity-card">
+                            <div class="activity-icon">📚</div>
+                            <h4>Teaching Children</h4>
+                            <p>Share your knowledge and inspire young minds.</p>
+                            <span>Education</span>
+                        </div>
+
+                        <div class="activity-card">
+                            <div class="activity-icon">🐾</div>
+                            <h4>Animal Care</h4>
+                            <p>Help care for animals and support their wellbeing.</p>
+                            <span>Animal Welfare</span>
+                        </div>
+
+                        <div class="activity-card">
+                            <div class="activity-icon">🌳</div>
+                            <h4>Community Clean-up</h4>
+                            <p>Help create cleaner and healthier communities.</p>
+                            <span>Environment</span>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="logoutButton"
+                        class="logout-button">
+                        Log Out
+                    </button>
+
+                </section>
+
+            </section>
+        </div>
+
+        <footer>
+            <p>© 2026 CareConnect NGO</p>
+            <span>Volunteer • Serve • Inspire</span>
+
+            <div style="margin-top: 8px;">
+                <a
+                    href="admin-login.html"
+                    style="color: #63574d; text-decoration: none; font-size: 13px;">
+                    🛡️ Administrator Login &rarr;
+                </a>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

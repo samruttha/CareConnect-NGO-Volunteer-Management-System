@@ -1,0 +1,25 @@
+# Maven target build directory
+target/
+*.war
+*.war.original
+*.jar
+*.class
+
+# IDE and Editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local sensitive configuration overrides
+application-local.properties
